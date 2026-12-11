@@ -1,4 +1,4 @@
-const CACHE_NAME = "lgs-fen-v3";
+const CACHE_NAME = "lgs-fen-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -14,7 +14,9 @@ const ASSETS = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(ASSETS))
+      .then(cache => cache.addAll(ASSETS.map(asset =>
+        new Request(new URL(asset, self.registration.scope), { cache: "reload" })
+      )))
       .then(() => self.skipWaiting())
   );
 });
@@ -30,7 +32,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request).then(response => {
+    fetch(new Request(event.request, { cache: "reload" })).then(response => {
       const copy = response.clone();
       caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
       return response;
