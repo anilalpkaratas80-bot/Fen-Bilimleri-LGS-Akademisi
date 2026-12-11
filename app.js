@@ -324,13 +324,29 @@ window.addEventListener("beforeinstallprompt", event => {
 document.getElementById("installButton").addEventListener("click", async () => {
   if (!deferredInstallPrompt) return;
   deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
+  const { outcome } = await deferredInstallPrompt.userChoice;
   deferredInstallPrompt = null;
   document.getElementById("installButton").hidden = true;
+  if (outcome === "accepted") {
+    const toast = document.getElementById("toast");
+    toast.textContent = "Uygulama masaüstünüze ekleniyor.";
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2800);
+  }
 });
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  window.addEventListener("load", async () => {
+    try {
+      await navigator.serviceWorker.register("./sw.js");
+    } catch (error) {
+      console.error("Service worker registration failed:", error);
+      const toast = document.getElementById("toast");
+      toast.textContent = "Çevrimdışı kullanım hazırlanamadı. Sayfayı yenileyin.";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 4000);
+    }
+  });
 }
 
 const today = new Date();
