@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fen Bilimleri LGS Akademisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <button class="brand" type="button" aria-label="Ana sayfa">
+      <span class="brand-mark">F</span>
+      <span class="brand-copy">
+        <strong>Fen Bilimleri</strong>
+        <small>LGS Akademisi</small>
+      </span>
+    </button>
+
+    <nav class="nav" aria-label="Ana menü">
+      <button class="nav-item active" type="button" data-view="overview"><span class="nav-icon home-icon"></span><span>Genel Bakış</span></button>
+      <button class="nav-item" type="button" data-view="solve"><span class="nav-icon pencil-icon"></span><span>Soru Çöz</span></button>
+      <button class="nav-item" type="button" data-view="topics"><span class="nav-icon grid-icon"></span><span>Konular</span></button>
+      <button class="nav-item" type="button" data-view="videos"><span class="nav-icon play-icon"></span><span>Ders Videoları</span></button>
+      <button class="nav-item" type="button" data-view="stats"><span class="nav-icon chart-icon"></span><span>İstatistikler</span></button>
+    </nav>
+
+    <div class="progress-card">
+      <div class="progress-ring" aria-label="2 yüzde tamamlandı"><span>2%</span></div>
+      <div class="progress-copy">
+        <strong>Tamamlanan</strong>
+        <small>23 / 1000 soru</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="coach-banner">Deniz hocamı üzmeyin, ben de sizi üzerim.</div>
+    <header class="topbar">
+      <div>
+        <p class="date">11 Aralık Cuma</p>
+        <h1>Merhaba!</h1>
+      </div>
+      <div class="top-actions">
+        <button class="gem-button" type="button" aria-label="Puanlar"><span class="gem">◆</span><strong>1</strong></button>
+        <button class="grade-button" type="button">LGS</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Günlük hedef</span>
+        <h2>Bugün 10 soruyu<br>çözmeye hazır mısın?</h2>
+        <p>Doğru çalıştığın konularla hedefini güvenle tamamla.</p>
+        <button class="start-button" type="button">Çalışmaya Başla <span>→</span></button>
+      </div>
+      <div class="atom" aria-hidden="true">
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+        <span class="orbit orbit-three"></span>
+        <span class="nucleus"></span>
+      </div>
+    </section>
+
+    <section class="plan">
+      <div class="section-heading">
+        <div>
+          <p>Çalışma planı</p>
+          <h2>Devam et</h2>
+        </div>
+        <button class="all-topics" type="button">Tüm konular <span>→</span></button>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic-card" tabindex="0">
+          <span class="topic-icon solar">☀</span>
+          <div><h3>Güneş Sistemi ve Ötesi</h3><p>7. sınıf · 23/50 soru</p></div>
+          <div class="topic-progress"><span style="width:46%"></span></div>
+        </article>
+        <article class="topic-card" tabindex="0">
+          <span class="topic-icon cell">⬡</span>
+          <div><h3>Hücre ve Bölünmeler</h3><p>7. sınıf · 0/50 soru</p></div>
+          <div class="topic-progress"><span></span></div>
+        </article>
+        <article class="topic-card" tabindex="0">
+          <span class="topic-icon force">↗</span>
+          <div><h3>Kuvvet ve Enerji</h3><p>7. sınıf · 0/50 soru</p></div>
+          <div class="topic-progress"><span></span></div>
+        </article>
+        <article class="topic-card" tabindex="0">
+          <span class="topic-icon matter">◉</span>
+          <div><h3>Saf Maddeler ve Karışımlar</h3><p>7. sınıf · 0/50 soru</p></div>
+          <div class="topic-progress"><span></span></div>
+        </article>
+        <article class="topic-card" tabindex="0">
+          <span class="topic-icon light">◒</span>
+          <div><h3>Işığın Kırılması ve Aynalar</h3><p>7. sınıf · 0/50 soru</p></div>
+          <div class="topic-progress"><span></span></div>
+        </article>
+        <article class="topic-card" tabindex="0">
+          <span class="topic-icon reproduction">✿</span>
+          <div><h3>Üremeyi Sağlayan Yapılar</h3><p>7. sınıf · 0/50 soru</p></div>
+          <div class="topic-progress"><span></span></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script src="./script.js"></script>
+</body>
+</html>
