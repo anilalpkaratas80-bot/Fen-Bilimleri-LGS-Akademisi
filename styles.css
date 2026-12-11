@@ -108,6 +108,21 @@ button { font: inherit; }
 .section-heading h2 { margin: 3px 0 0; font: 800 21px "Manrope"; }
 .text-button { border: 0; background: none; color: var(--blue); font-weight: 800; cursor: pointer; }
 .text-button span { margin-left: 6px; }
+.practice-mode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.practice-mode-card { min-height: 132px; border: 1px solid var(--line); border-radius: 16px; background: white; color: var(--ink); display: grid; grid-template-columns: 52px 1fr 24px; align-items: center; gap: 14px; padding: 20px; text-align: left; cursor: pointer; transition: .18s ease; }
+.practice-mode-card:hover { transform: translateY(-3px); border-color: #cbd6ef; box-shadow: 0 12px 28px rgba(44,68,112,.08); }
+.practice-mode-card > span:nth-child(2) { display: grid; gap: 6px; }
+.practice-mode-card strong { font: 800 16px "Manrope"; }
+.practice-mode-card small { color: var(--muted); font-size: 12px; }
+.mode-number { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: var(--blue-soft); color: var(--blue); font: 800 22px "Manrope"; }
+.lgs-mode .mode-number { background: #fff3df; color: #b97820; font-size: 18px; }
+.mode-arrow { color: #9da9c0; font-size: 20px; }
+.practice-start-card { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 20px; border: 1px solid #dfe6f3; border-radius: 16px; background: #fff; margin: 18px 0; }
+.practice-start-card strong { font: 800 15px "Manrope"; }
+.practice-start-card p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.practice-start-card .primary { background: var(--navy); color: #fff; white-space: nowrap; }
+.practice-topic-list .topic-row { grid-template-columns: 42px 1fr 110px 34px; }
+.practice-topic-list .topic-row button { font-size: 18px; }
 .topic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .topic-card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 18px; cursor: pointer; transition: .18s ease; }
 .topic-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(44,68,112,.08); }
@@ -127,6 +142,8 @@ button { font: inherit; }
 .close-button { border: 0; background: #f3f5f8; width: 32px; height: 32px; border-radius: 50%; color: var(--muted); cursor: pointer; font-size: 20px; line-height: 1; }
 .quiz-progress { height: 4px; background: #edf0f5; border-radius: 99px; margin: 18px 0 27px; overflow: hidden; }
 .quiz-progress div { height: 100%; width: 10%; background: var(--blue); transition: width .25s; }
+.question-visual { margin: -8px 0 18px; padding: 14px 16px; border: 1px solid #dfe6f3; border-radius: 12px; background: #f7f9fd; color: var(--navy); font-size: 15px; font-weight: 800; text-align: center; }
+.question-visual[hidden] { display: none; }
 .question { min-height: 62px; font: 800 21px/1.42 "Manrope"; margin: 0 0 20px; }
 .choices { display: grid; gap: 9px; }
 .choice { min-height: 54px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink); display: flex; align-items: center; text-align: left; padding: 8px 13px; cursor: pointer; font-weight: 600; transition: .15s; }
@@ -185,9 +202,9 @@ button { font: inherit; }
 .lesson-card h3 { margin: 0 0 5px; font-size: 14px; }
 .lesson-card p { min-height: 34px; margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .lesson-card button { width: 100%; height: 38px; border: 0; border-radius: 9px; background: var(--blue-soft); color: var(--navy); font-weight: 800; cursor: pointer; }
-.install-button { position: fixed; right: 24px; bottom: 24px; z-index: 12; height: 44px; border: 0; border-radius: 12px; background: var(--navy); color: white; padding: 0 16px; font-weight: 800; box-shadow: 0 10px 24px rgba(36,60,112,.24); cursor: pointer; }
+.install-button { position: fixed; right: 24px; bottom: 24px; z-index: 12; min-height: 44px; max-width: min(460px, calc(100vw - 32px)); border: 0; border-radius: 12px; background: var(--navy); color: white; padding: 0 16px; font-weight: 800; box-shadow: 0 10px 24px rgba(36,60,112,.24); cursor: pointer; }
 .install-button[hidden] { display: none; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 30px); background: var(--ink); color: white; border-radius: 10px; padding: 11px 16px; font-size: 12px; opacity: 0; pointer-events: none; transition: .25s; z-index: 20; }
+.toast { position: fixed; left: 50%; bottom: 24px; max-width: min(520px, calc(100vw - 32px)); transform: translate(-50%, 30px); background: var(--ink); color: white; border-radius: 10px; padding: 11px 16px; font-size: 12px; line-height: 1.5; text-align: center; white-space: pre-line; opacity: 0; pointer-events: none; transition: .25s; z-index: 20; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 900px) {
@@ -195,10 +212,10 @@ button { font: inherit; }
   .sidebar { padding: 24px 12px; align-items: center; }
   .brand { padding: 0; }.brand > span:last-child, .nav-item span:last-child, .side-progress > div:last-child { display: none; }
   .nav-item { width: 48px; justify-content: center; padding: 0; }.side-progress { padding-left: 0; padding-right: 0; }
-  .main { padding: 24px 20px; }  .topic-grid { grid-template-columns: repeat(2,1fr); }.lesson-grid { grid-template-columns: repeat(2,1fr); }
+  .main { padding: 24px 20px; }  .topic-grid { grid-template-columns: repeat(2,1fr); }.lesson-grid { grid-template-columns: repeat(2,1fr); }.practice-mode-grid { grid-template-columns: 1fr; }
   .practice-layout { grid-template-columns: 1fr; }.quiz-summary { display: none; }.topic-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
-  .app-shell { display: block; }.sidebar { position: fixed; z-index: 10; width: 100%; height: 66px; bottom: 0; top: auto; border-right: 0; border-top: 1px solid var(--line); padding: 8px 14px; flex-direction: row; }.brand, .side-progress { display: none; }.nav { margin: 0; width: 100%; grid-template-columns: repeat(5,1fr); }.nav-item { width: 100%; }.main { padding: 18px 14px 86px; }.topbar { height: 54px; }.hero { padding: 28px 24px; }.hero-visual { opacity: .25; right: -170px; }.topic-grid { grid-template-columns: 1fr; }.stats-grid { grid-template-columns: 1fr; }.topic-list { grid-template-columns: 1fr; }.topic-row { grid-template-columns: 42px 1fr 34px; }.topic-row .progress-line { display: none; }.filter { max-width: 220px; }.quiz-card { padding: 20px 16px; }.question { font-size: 17px; }.weak-row { grid-template-columns: 1fr 120px 50px; }.header-actions { display: none; }.lesson-grid { grid-template-columns: 1fr; }.install-button { right: 14px; bottom: 78px; }
+  .app-shell { display: block; }.sidebar { position: fixed; z-index: 10; width: 100%; height: 66px; bottom: 0; top: auto; border-right: 0; border-top: 1px solid var(--line); padding: 8px 14px; flex-direction: row; }.brand, .side-progress { display: none; }.nav { margin: 0; width: 100%; grid-template-columns: repeat(5,1fr); }.nav-item { width: 100%; }.main { padding: 18px 14px 86px; }.topbar { height: 54px; }.hero { padding: 28px 24px; }.hero-visual { opacity: .25; right: -170px; }.topic-grid { grid-template-columns: 1fr; }.stats-grid { grid-template-columns: 1fr; }.topic-list { grid-template-columns: 1fr; }.topic-row { grid-template-columns: 42px 1fr 34px; }.topic-row .progress-line, .practice-topic-list .topic-row > div:nth-child(3) { display: none; }.filter { max-width: 220px; }.quiz-card { padding: 20px 16px; }.question { font-size: 17px; }.weak-row { grid-template-columns: 1fr 120px 50px; }.header-actions { display: none; }.lesson-grid { grid-template-columns: 1fr; }.install-button { right: 14px; bottom: 78px; }.practice-start-card { align-items: flex-start; flex-direction: column; }.practice-start-card .primary { width: 100%; }.practice-start-card { align-items: flex-start; flex-direction: column; }.practice-start-card .primary { width: 100%; }
   .welcome-card { width: calc(100% - 20px); padding: 12px 8px; }.welcome-logo { margin-bottom: 12px; transform: scale(.82); }.welcome-card h1 { font-size: 24px; }.pixel-menu { grid-template-columns: 1fr 1fr; gap: 8px; }.pixel-menu button { min-height: 82px; grid-template-columns: 42px 1fr; padding: 8px; }.pixel-menu button span { width: 36px; height: 36px; font-size: 12px; }.pixel-menu button strong { font-size: 12px; }.pixel-menu button small { font-size: 9px; }.pixel-menu-footer button { height: 42px; }.welcome-screen::after { width: 80px; height: 80px; right: 3%; top: 3%; font-size: 44px; }.menu-settings { max-height: 80vh; overflow: auto; }
 }

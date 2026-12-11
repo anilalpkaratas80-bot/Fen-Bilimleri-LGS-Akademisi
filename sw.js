@@ -1,9 +1,10 @@
-const CACHE_NAME = "lgs-fen-v2";
+const CACHE_NAME = "lgs-fen-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./question-data.js",
   "./manifest.json",
   "./icon.svg",
   "./icon-192.png",

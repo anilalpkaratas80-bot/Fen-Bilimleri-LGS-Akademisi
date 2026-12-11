@@ -48,7 +48,7 @@
 
       <div class="side-progress">
         <div class="progress-ring" id="sideRing"><span id="sidePercent">0%</span></div>
-        <div><strong>Tamamlanan</strong><small id="sideCount">0 / 1000 soru</small></div>
+        <div><strong>Tamamlanan</strong><small id="sideCount">0 / 2000 soru</small></div>
       </div>
     </aside>
 
@@ -87,6 +87,44 @@
         <div class="topic-grid" id="dashboardTopics"></div>
       </section>
 
+      <section id="practiceModeView" class="view">
+        <div class="section-heading">
+          <div><span class="eyebrow">Çalışma türü</span><h2>Soru çözmeye nereden başlayalım?</h2></div>
+        </div>
+        <div class="practice-mode-grid">
+          <button class="practice-mode-card" data-practice-mode="7" type="button">
+            <span class="mode-number">7</span>
+            <span><strong>7. Sınıf</strong><small>Konularını pekiştir</small></span>
+            <span class="mode-arrow">→</span>
+          </button>
+          <button class="practice-mode-card" data-practice-mode="8" type="button">
+            <span class="mode-number">8</span>
+            <span><strong>8. Sınıf</strong><small>LGS konularına hazırlan</small></span>
+            <span class="mode-arrow">→</span>
+          </button>
+          <button class="practice-mode-card lgs-mode" data-practice-mode="lgs" type="button">
+            <span class="mode-number">L</span>
+            <span><strong>LGS Çalışması</strong><small>Karışık, yeni nesil sorular</small></span>
+            <span class="mode-arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="practiceTopicsView" class="view">
+        <div class="section-heading">
+          <div><span class="eyebrow">Konu seçimi</span><h2 id="practiceTopicsTitle">Konular</h2></div>
+          <button class="text-button" id="backToPracticeModes" type="button">← Sınıf seçimi</button>
+        </div>
+        <div class="practice-start-card">
+          <div>
+            <strong>Karışık test</strong>
+            <p id="practiceModeDescription">Farklı konulardan sıradaki sorular.</p>
+          </div>
+          <button class="primary" id="startMixedPractice" type="button">Teste Başla <span>→</span></button>
+        </div>
+        <div class="topic-list practice-topic-list" id="practiceTopicList"></div>
+      </section>
+
       <section id="practiceView" class="view">
         <div class="practice-layout">
           <div class="quiz-card">
@@ -98,6 +136,7 @@
               <button class="close-button" id="closePractice" aria-label="Çık">×</button>
             </div>
             <div class="quiz-progress"><div id="quizProgress"></div></div>
+            <div class="question-visual" id="questionVisual" hidden></div>
             <h2 class="question" id="questionText"></h2>
             <div class="choices" id="choices"></div>
             <div class="feedback" id="feedback" hidden>
@@ -139,7 +178,7 @@
 
       <section id="statsView" class="view">
         <div class="stats-grid">
-          <article class="stat-card"><span>Toplam soru</span><strong id="statSolved">0</strong><small>/ 1000</small></article>
+          <article class="stat-card"><span>Toplam çözülen</span><strong id="statSolved">0</strong><small>soru denemesi</small></article>
           <article class="stat-card"><span>Doğru oranı</span><strong id="statAccuracy">0%</strong><small>Genel başarı</small></article>
           <article class="stat-card"><span>Çalışma serisi</span><strong id="statStreak">0 gün</strong><small>Günlük devam</small></article>
         </div>
@@ -155,6 +194,7 @@
 
   <div class="toast" id="toast" role="status"></div>
   <button class="install-button" id="installButton" hidden>Masaüstüne Yükle</button>
+  <script src="question-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
