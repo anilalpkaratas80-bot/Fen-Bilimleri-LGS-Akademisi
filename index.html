@@ -1,112 +1,159 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fen Bilimleri LGS Akademisi</title>
+  <meta name="theme-color" content="#243c70">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LGS Fen">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <aside class="sidebar">
-    <button class="brand" type="button" aria-label="Ana sayfa">
-      <span class="brand-mark">F</span>
-      <span class="brand-copy">
-        <strong>Fen Bilimleri</strong>
-        <small>LGS Akademisi</small>
-      </span>
-    </button>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="brand" id="brandButton" aria-label="Ana sayfa">
+        <span class="brand-mark">F</span>
+        <span>
+          <strong>Fen Bilimleri</strong>
+          <small>LGS Akademisi</small>
+        </span>
+      </button>
 
-    <nav class="nav" aria-label="Ana menü">
-      <button class="nav-item active" type="button" data-view="overview"><span class="nav-icon home-icon"></span><span>Genel Bakış</span></button>
-      <button class="nav-item" type="button" data-view="solve"><span class="nav-icon pencil-icon"></span><span>Soru Çöz</span></button>
-      <button class="nav-item" type="button" data-view="topics"><span class="nav-icon grid-icon"></span><span>Konular</span></button>
-      <button class="nav-item" type="button" data-view="videos"><span class="nav-icon play-icon"></span><span>Ders Videoları</span></button>
-      <button class="nav-item" type="button" data-view="stats"><span class="nav-icon chart-icon"></span><span>İstatistikler</span></button>
-    </nav>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">⌂</span><span>Genel Bakış</span>
+        </button>
+        <button class="nav-item" data-view="practice">
+          <span class="nav-icon">✎</span><span>Soru Çöz</span>
+        </button>
+        <button class="nav-item" data-view="topics">
+          <span class="nav-icon">▦</span><span>Konular</span>
+        </button>
+        <button class="nav-item" data-view="lessons">
+          <span class="nav-icon">▶</span><span>Ders Videoları</span>
+        </button>
+        <button class="nav-item" data-view="stats">
+          <span class="nav-icon">⌁</span><span>İstatistikler</span>
+        </button>
+      </nav>
 
-    <div class="progress-card">
-      <div class="progress-ring" aria-label="2 yüzde tamamlandı"><span>2%</span></div>
-      <div class="progress-copy">
-        <strong>Tamamlanan</strong>
-        <small>23 / 1000 soru</small>
+      <div class="side-progress">
+        <div class="progress-ring" id="sideRing"><span id="sidePercent">0%</span></div>
+        <div><strong>Tamamlanan</strong><small id="sideCount">0 / 1000 soru</small></div>
       </div>
-    </div>
-  </aside>
+    </aside>
 
-  <main class="main">
-    <div class="coach-banner">Deniz hocamı üzmeyin, ben de sizi üzerim.</div>
-    <header class="topbar">
-      <div>
-        <p class="date">11 Aralık Cuma</p>
-        <h1>Merhaba!</h1>
-      </div>
-      <div class="top-actions">
-        <button class="gem-button" type="button" aria-label="Puanlar"><span class="gem">◆</span><strong>1</strong></button>
-        <button class="grade-button" type="button">LGS</button>
-      </div>
-    </header>
-
-    <section class="hero">
-      <div class="hero-content">
-        <span class="eyebrow">Günlük hedef</span>
-        <h2>Bugün 10 soruyu<br>çözmeye hazır mısın?</h2>
-        <p>Doğru çalıştığın konularla hedefini güvenle tamamla.</p>
-        <button class="start-button" type="button">Çalışmaya Başla <span>→</span></button>
-      </div>
-      <div class="atom" aria-hidden="true">
-        <span class="orbit orbit-one"></span>
-        <span class="orbit orbit-two"></span>
-        <span class="orbit orbit-three"></span>
-        <span class="nucleus"></span>
-      </div>
-    </section>
-
-    <section class="plan">
-      <div class="section-heading">
+    <main class="main">
+      <header class="topbar">
         <div>
-          <p>Çalışma planı</p>
-          <h2>Devam et</h2>
+          <p class="eyebrow" id="todayLabel">Fen Bilimleri</p>
+          <h1 id="pageTitle">Merhaba!</h1>
         </div>
-        <button class="all-topics" type="button">Tüm konular <span>→</span></button>
-      </div>
+        <div class="header-actions">
+          <button class="streak" title="Çalışma serisi"><span>◆</span><strong id="streakCount">0</strong></button>
+          <button class="profile">LGS</button>
+        </div>
+      </header>
 
-      <div class="topic-grid">
-        <article class="topic-card" tabindex="0">
-          <span class="topic-icon solar">☀</span>
-          <div><h3>Güneş Sistemi ve Ötesi</h3><p>7. sınıf · 23/50 soru</p></div>
-          <div class="topic-progress"><span style="width:46%"></span></div>
-        </article>
-        <article class="topic-card" tabindex="0">
-          <span class="topic-icon cell">⬡</span>
-          <div><h3>Hücre ve Bölünmeler</h3><p>7. sınıf · 0/50 soru</p></div>
-          <div class="topic-progress"><span></span></div>
-        </article>
-        <article class="topic-card" tabindex="0">
-          <span class="topic-icon force">↗</span>
-          <div><h3>Kuvvet ve Enerji</h3><p>7. sınıf · 0/50 soru</p></div>
-          <div class="topic-progress"><span></span></div>
-        </article>
-        <article class="topic-card" tabindex="0">
-          <span class="topic-icon matter">◉</span>
-          <div><h3>Saf Maddeler ve Karışımlar</h3><p>7. sınıf · 0/50 soru</p></div>
-          <div class="topic-progress"><span></span></div>
-        </article>
-        <article class="topic-card" tabindex="0">
-          <span class="topic-icon light">◒</span>
-          <div><h3>Işığın Kırılması ve Aynalar</h3><p>7. sınıf · 0/50 soru</p></div>
-          <div class="topic-progress"><span></span></div>
-        </article>
-        <article class="topic-card" tabindex="0">
-          <span class="topic-icon reproduction">✿</span>
-          <div><h3>Üremeyi Sağlayan Yapılar</h3><p>7. sınıf · 0/50 soru</p></div>
-          <div class="topic-progress"><span></span></div>
-        </article>
-      </div>
-    </section>
-  </main>
-  <script src="./script.js"></script>
+      <section id="dashboardView" class="view active">
+        <div class="teacher-note">Deniz hocamı üzmeyin, ben de sizi üzerim.</div>
+        <div class="hero">
+          <div>
+            <span class="hero-tag">Günlük hedef</span>
+            <h2>Bugün 10 soruyu<br>çözmeye hazır mısın?</h2>
+            <p>Doğru çalıştığın konularla hedefini güvenle tamamla.</p>
+            <button class="primary" id="startDaily">Çalışmaya Başla <span>→</span></button>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="atom"><i></i><i></i><i></i><b></b></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">Çalışma planı</span><h2>Devam et</h2></div>
+          <button class="text-button" data-view-target="topics">Tüm konular <span>→</span></button>
+        </div>
+        <div class="topic-grid" id="dashboardTopics"></div>
+      </section>
+
+      <section id="practiceView" class="view">
+        <div class="practice-layout">
+          <div class="quiz-card">
+            <div class="quiz-head">
+              <div>
+                <span class="quiz-topic" id="quizTopic">Konu</span>
+                <span class="quiz-meta" id="quizMeta">Soru 1 / 10</span>
+              </div>
+              <button class="close-button" id="closePractice" aria-label="Çık">×</button>
+            </div>
+            <div class="quiz-progress"><div id="quizProgress"></div></div>
+            <h2 class="question" id="questionText"></h2>
+            <div class="choices" id="choices"></div>
+            <div class="feedback" id="feedback" hidden>
+              <div id="feedbackIcon"></div>
+              <div><strong id="feedbackTitle"></strong><p id="feedbackText"></p></div>
+            </div>
+            <button class="primary next-button" id="nextButton" disabled>Sonraki Soru <span>→</span></button>
+          </div>
+
+          <aside class="quiz-summary">
+            <span class="eyebrow">Bu oturum</span>
+            <div class="score-circle"><strong id="sessionCorrect">0</strong><small>doğru</small></div>
+            <div class="mini-stats">
+              <div><span>Çözülen</span><strong id="sessionSolved">0</strong></div>
+              <div><span>Kalan</span><strong id="sessionLeft">10</strong></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="topicsView" class="view">
+        <div class="section-heading">
+          <div><span class="eyebrow">Müfredat</span><h2>7. ve 8. Sınıf Konuları</h2></div>
+          <div class="filter" id="gradeFilter">
+            <button class="active" data-grade="all">Tümü</button>
+            <button data-grade="7">7. Sınıf</button>
+            <button data-grade="8">8. Sınıf</button>
+          </div>
+        </div>
+        <div class="topic-list" id="topicList"></div>
+      </section>
+
+      <section id="lessonsView" class="view">
+        <div class="section-heading">
+          <div><span class="eyebrow">Anlatım</span><h2>Ders Videoları</h2></div>
+        </div>
+        <div class="lesson-grid" id="lessonGrid"></div>
+      </section>
+
+      <section id="statsView" class="view">
+        <div class="stats-grid">
+          <article class="stat-card"><span>Toplam soru</span><strong id="statSolved">0</strong><small>/ 1000</small></article>
+          <article class="stat-card"><span>Doğru oranı</span><strong id="statAccuracy">0%</strong><small>Genel başarı</small></article>
+          <article class="stat-card"><span>Çalışma serisi</span><strong id="statStreak">0 gün</strong><small>Günlük devam</small></article>
+        </div>
+        <div class="weak-panel">
+          <div class="section-heading">
+            <div><span class="eyebrow">Performans</span><h2>Öncelikli konular</h2></div>
+          </div>
+          <div id="weakTopics"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <button class="install-button" id="installButton" hidden>Uygulamayı Yükle</button>
+  <script src="app.js"></script>
 </body>
 </html>

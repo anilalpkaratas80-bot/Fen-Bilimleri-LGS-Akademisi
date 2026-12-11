@@ -1,0 +1,18 @@
+{
+  "name": "Fen Bilimleri LGS Akademisi",
+  "short_name": "LGS Fen",
+  "description": "7. ve 8. sinif Fen Bilimleri ve LGS soru uygulaması",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#243c70",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
